@@ -5,19 +5,22 @@ public class Main{
 
         public static void main(String[] args){
                 try{
+                        DBCOnnection.initializeDatabase(); //  Initialize the database and tables if they don't exist
                         Connection con = DBConnection.getConnection();
 
                         if (con != null) {
                                  System.out.println("✅ Database Connected Successfully!");
-                        } else {
-                                 System.out.println("❌ Database Connection Failed!");
-                        }
+                        } 
+                        // else {
+                        //          System.out.println("❌ Database Connection Failed!");
+                        // }
 
                         con.close();
                         } catch (Exception e) {
                                 System.out.println("❌ Connection Error!");
-                                e.printStackTrace();
-        }
+                                e.printStackTrace(); // Print the stack trace for debugging This tells you:(What error occurred, Why it happened, Where it happened)
+                                return; // Exit the program if the database connection fails
+                        }
 
                 }
             Scanner sc = new Scanner(System.in);
@@ -55,7 +58,11 @@ public class Main{
                     case 2:
                         // Display Students
                         // System.out.println("Feature to display students is not implemented yet.");
-                        System.out.println("Displaying all students...");
+
+                         StudentDAO dao = new StudentDAO();
+                         dao.addStudent(s);
+                        // System.out.println("Displaying all students...");
+                        
                         // You can implement logic to display all students here
                         break;
                     case 3:
