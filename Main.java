@@ -29,7 +29,9 @@ public class Main{
                 System.out.println("\n====== School Management System======");
                 System.out.println("1. Add Student");
                 System.out.println("2. Display Students");
-                System.out.println("3. Exit");
+                System.out.println("3. Update Student");
+                System.out.println("4. Delete Student");
+                System.out.println("5. Exit");
                 System.out.print("Enter your choice: ");
 
                 int choice = sc.nextInt();
@@ -65,11 +67,41 @@ public class Main{
                         
                         // You can implement logic to display all students here
                         break;
-                    case 3:
+                     case 3:
+                        // Update Student
+                        System.out.print("Enter Student ID to update: ");
+                        int updateId = sc.nextInt();
+                        sc.nextLine(); // Consume newline
+                       
+                        System.out.print("Enter New Student Name: ");
+                        String newName = sc.nextLine();
+
+                        System.out.print("Enter New Student Class: ");
+                        String newStandard = sc.nextLine();
+
+                        System.out.print("Enter New Student Fees: ");
+                        double newFees = sc.nextDouble();
+
+                        Student updatedStudent = new Student(updateId, newName, newStandard, newFees);
+                        StudentDAO dao3 = new StudentDAO();
+                        dao3.updateStudent(updatedStudent);
+                        break;
+                    case 4:
+                        // Delete Student
+                        System.out.print("Enter Student ID to delete: ");
+                        int deleteId = sc.nextInt();
+
+                        StudentDAO dao4 = new StudentDAO();
+                        dao4.deleteStudent(deleteId);
+                        break;
+                        case 3:
                         System.out.println("Exiting the system. Goodbye!");
                         System.exit(0);
-                    default:
-                        System.out.println("Invalid choice! Please try again.");    
+                     case 5:
+                        System.out.println("Exiting the system. Goodbye!");
+                        System.exit(0);
+                     default:
+                        System.out.println("Invalid choice! Please try again.");      
                 }
             }
         }
